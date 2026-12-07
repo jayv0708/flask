@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "port_forward_process_id": 36028,
+  "namespace": "sde-assignment",
+  "url": "http://127.0.0.1:5000",
+  "context": "sde-assignment"
+}

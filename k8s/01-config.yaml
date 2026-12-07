@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: sde-assignment
+data:
+  MONGODB_HOST: mongodb.sde-assignment.svc.cluster.local
+  MONGODB_PORT: "27017"
+  MONGODB_DATABASE: flask_db
+  MONGODB_AUTH_SOURCE: flask_db
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mongo-init
+  namespace: sde-assignment
+data:
+  01-create-user.js: |
+    const appDb = db.getSiblingDB('flask_db');
+    appDb.createUser({
+      user: process.env.MONGODB_USERNAME,
+      pwd: process.env.MONGODB_PASSWORD,
+      roles: [{role: 'readWrite', db: 'flask_db'}]
+    });

@@ -1,0 +1,43 @@
+services:
+  mongodb:
+    image: mongo:8.0.17
+    command: ["--auth", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?Set MONGO_ROOT_PASSWORD}
+      MONGO_INITDB_DATABASE: flask_db
+      MONGODB_USERNAME: flask_app
+      MONGODB_PASSWORD: ${MONGO_APP_PASSWORD:?Set MONGO_APP_PASSWORD}
+    volumes:
+      - mongo-data:/data/db
+      - ./examples/mongo-init.js:/docker-entrypoint-initdb.d/01-create-user.js:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "const d = db.getSiblingDB('flask_db'); d.auth(process.env.MONGODB_USERNAME, process.env.MONGODB_PASSWORD); if (d.runCommand({connectionStatus: 1}).authInfo.authenticatedUsers.length === 0) quit(1); d.data.findOne();"]
+      interval: 15s
+      timeout: 10s
+      retries: 12
+      start_period: 20s
+  flask:
+    build: .
+    image: flask-mongodb-app:1.0.0
+    ports:
+      - "127.0.0.1:5000:5000"
+    environment:
+      MONGODB_HOST: mongodb
+      MONGODB_DATABASE: flask_db
+      MONGODB_AUTH_SOURCE: flask_db
+      MONGODB_USERNAME: flask_app
+      MONGODB_PASSWORD: ${MONGO_APP_PASSWORD:?Set MONGO_APP_PASSWORD}
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health/ready', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+volumes:
+  mongo-data:

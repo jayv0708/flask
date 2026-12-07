@@ -1,0 +1,9 @@
+-r requirements.in
+-c requirements.txt
+pytest>=8,<10
+pytest-cov>=6,<8
+mongomock>=4.3,<5
+PyYAML>=6,<7
+ruff>=0.9,<1
+kubernetes-validate>=1.31,<2
+pip-tools>=7,<8

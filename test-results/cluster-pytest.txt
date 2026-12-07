@@ -1,0 +1,11 @@
+.............................                                            [100%]
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.13.15-final-0 _______________
+
+Name     Stmts   Miss  Cover   Missing
+--------------------------------------
+app.py      64      1    98%   102
+--------------------------------------
+TOTAL       64      1    98%
+Coverage JSON written to file test-results/cluster-coverage.json
+29 passed in 46.81s

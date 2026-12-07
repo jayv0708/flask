@@ -1,0 +1,15 @@
+NAME                         READY   STATUS    RESTARTS   AGE
+pod/flask-54bb67c597-9js5m   1/1     Running   0          19h
+pod/flask-54bb67c597-r5fbp   1/1     Running   0          19h
+pod/mongodb-0                1/1     Running   0          13m
+
+NAME                       TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)     AGE
+service/flask              ClusterIP   10.101.170.192   <none>        5000/TCP    19h
+service/mongodb            ClusterIP   10.105.149.116   <none>        27017/TCP   19h
+service/mongodb-headless   ClusterIP   None             <none>        27017/TCP   19h
+
+NAME                               STATUS   VOLUME           CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mongo-data   Bound    flask-mongo-pv   1Gi        RWO                           <unset>                 19h
+
+NAME                                        REFERENCE          TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/flask   Deployment/flask   cpu: 2%/70%   2         5         2          19h

@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "environment": "Windows / native MongoDB 8.0.17 / Python 3.13",
+  "cluster_checks": "NOT RUN: Docker Desktop startup failure; no Kubernetes context",
+  "checks": {
+    "automated_tests": "PASS (see pytest.txt and junit.xml)",
+    "real_http_round_trip": "PASS",
+    "concurrent_http_traffic": "PASS",
+    "database_process_restart_persistence": "PASS"
+  },
+  "traffic": {
+    "url": "http://127.0.0.1:5028/",
+    "duration_seconds": 10.04,
+    "concurrency": 16,
+    "successful_requests": 3917,
+    "failed_requests": 0,
+    "requests_per_second": 390.0,
+    "mean_latency_ms": 40.91
+  }
+}

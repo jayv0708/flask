@@ -1,0 +1,30 @@
+{
+  "result": "PASS",
+  "kubernetes_version": "v1.37.0",
+  "replica_sequence": [
+    2,
+    5,
+    3,
+    2
+  ],
+  "baseline_peak_final_replicas": [
+    2,
+    5,
+    2
+  ],
+  "target_cpu_utilization_percent": 70,
+  "peak_observed_average_cpu_utilization_percent": 148,
+  "hpa_observation_count": 115,
+  "traffic": {
+    "url": "http://flask:5000/",
+    "duration_seconds": 180.12,
+    "concurrency": 64,
+    "successful_requests": 73193,
+    "failed_requests": 0,
+    "requests_per_second": 406.35,
+    "mean_latency_ms": 156.83
+  },
+  "automated_test_cases": 29,
+  "automated_test_result": "29 passed against Kubernetes MongoDB",
+  "completed_at_Asia_Calcutta": "2026-11-19T21:07:48.604905+05:30"
+}

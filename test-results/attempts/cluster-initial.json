@@ -1,0 +1,178 @@
+{
+  "context": "sde-assignment",
+  "started_at_unix": 1795049767.1919703,
+  "checks": {
+    "two_ready_flask_replicas": "PASS",
+    "persistent_storage_bound": "PASS",
+    "dns": {
+      "result": "PASS",
+      "address": "10.105.149.116"
+    },
+    "authentication": "PASS: valid app auth; anonymous, wrong password and admin access denied",
+    "http_round_trip": "PASS",
+    "shared_data_across_replicas": {
+      "result": "PASS",
+      "pods": [
+        "flask-54bb67c597-9js5m",
+        "flask-54bb67c597-r5fbp"
+      ]
+    },
+    "pod_restart_persistence": "PASS"
+  },
+  "hpa_samples": [
+    {
+      "time_unix": 1795049863.366903,
+      "phase": "baseline",
+      "hpa": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-19T00:53:42Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-11-19T00:03:01Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-11-19T00:03:01Z",
+            "message": "the desired replica count is less than the minimum replica count",
+            "reason": "TooFewReplicas",
+            "status": "True",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 16,
+                "averageValue": "32m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2,
+        "observedGeneration": 1
+      },
+      "deployment": {
+        "availableReplicas": 2,
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-18T19:57:19Z",
+            "lastUpdateTime": "2026-11-19T00:02:58Z",
+            "message": "ReplicaSet \"flask-54bb67c597\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-11-19T00:57:28Z",
+            "lastUpdateTime": "2026-11-19T00:57:28Z",
+            "message": "Deployment has minimum availability.",
+            "reason": "MinimumReplicasAvailable",
+            "status": "True",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 1,
+        "readyReplicas": 2,
+        "replicas": 2,
+        "terminatingReplicas": 0,
+        "updatedReplicas": 2
+      }
+    }
+  ],
+  "result": "FAIL",
+  "kubernetes_version": {
+    "major": "1",
+    "minor": "37",
+    "emulationMajor": "1",
+    "emulationMinor": "37",
+    "minCompatibilityMajor": "1",
+    "minCompatibilityMinor": "36",
+    "gitVersion": "v1.37.0",
+    "gitCommit": "f54c212e3a2f75d674b717a9b29052b20b60aefc",
+    "gitTreeState": "clean",
+    "buildDate": "2026-08-26T10:44:25Z",
+    "goVersion": "go1.26.6",
+    "compiler": "gc",
+    "platform": "linux/amd64"
+  },
+  "storage": {
+    "pvc": "mongo-data",
+    "pv": "flask-mongo-pv",
+    "capacity": {
+      "storage": "1Gi"
+    },
+    "path": "/data/sde-assignment/mongodb"
+  },
+  "persistence_document": {
+    "test_run": "609095cc-d6aa-4341-b428-0c9fd712b510",
+    "sampleKey": "sampleValue"
+  },
+  "mongodb_pod_uids": {
+    "before": "d1ba25e8-e8c1-4c1b-8466-656e85fa8c2c",
+    "after": "36da4f62-6ba0-4d94-8aac-eb0464d2ba36"
+  },
+  "hpa_spec": {
+    "behavior": {
+      "scaleDown": {
+        "policies": [
+          {
+            "periodSeconds": 15,
+            "type": "Percent",
+            "value": 100
+          }
+        ],
+        "selectPolicy": "Max",
+        "stabilizationWindowSeconds": 300
+      },
+      "scaleUp": {
+        "policies": [
+          {
+            "periodSeconds": 15,
+            "type": "Pods",
+            "value": 4
+          },
+          {
+            "periodSeconds": 15,
+            "type": "Percent",
+            "value": 100
+          }
+        ],
+        "selectPolicy": "Max",
+        "stabilizationWindowSeconds": 0
+      }
+    },
+    "maxReplicas": 5,
+    "metrics": [
+      {
+        "resource": {
+          "name": "cpu",
+          "target": {
+            "averageUtilization": 70,
+            "type": "Utilization"
+          }
+        },
+        "type": "Resource"
+      }
+    ],
+    "minReplicas": 2,
+    "scaleTargetRef": {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "flask"
+    }
+  },
+  "error": "TimeoutExpired: Command '['kubectl', '--context', 'sde-assignment', '-n', 'sde-assignment', 'delete', 'job', 'assignment-load', '--ignore-not-found=true']' timed out after 60 seconds",
+  "finished_at_unix": 1795050217.865104
+}

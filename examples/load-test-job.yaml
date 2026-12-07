@@ -1,0 +1,34 @@
+# First create ConfigMap assignment-load from scripts/load_test.py (see README).
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: assignment-load
+  namespace: sde-assignment
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 540
+  ttlSecondsAfterFinished: 3600
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      containers:
+        - name: load
+          image: flask-mongodb-app:1.0.0
+          imagePullPolicy: IfNotPresent
+          command: ["python", "/load/load_test.py", "--seconds", "480", "--concurrency", "64"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64M
+            limits:
+              cpu: "1"
+              memory: 250M
+          volumeMounts:
+            - name: script
+              mountPath: /load
+              readOnly: true
+      volumes:
+        - name: script
+          configMap:
+            name: assignment-load

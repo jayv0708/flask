@@ -1,0 +1,1567 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/revision": "1",
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"name\":\"flask\",\"namespace\":\"sde-assignment\"},\"spec\":{\"replicas\":2,\"revisionHistoryLimit\":3,\"selector\":{\"matchLabels\":{\"app\":\"flask\"}},\"strategy\":{\"rollingUpdate\":{\"maxSurge\":1,\"maxUnavailable\":0},\"type\":\"RollingUpdate\"},\"template\":{\"metadata\":{\"labels\":{\"app\":\"flask\"}},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"env\":[{\"name\":\"MONGODB_USERNAME\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"app-username\",\"name\":\"mongo-credentials\"}}},{\"name\":\"MONGODB_PASSWORD\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"app-password\",\"name\":\"mongo-credentials\"}}}],\"envFrom\":[{\"configMapRef\":{\"name\":\"app-config\"}}],\"image\":\"flask-mongodb-app:1.0.0\",\"imagePullPolicy\":\"IfNotPresent\",\"livenessProbe\":{\"httpGet\":{\"path\":\"/health/live\",\"port\":\"http\"},\"periodSeconds\":10,\"timeoutSeconds\":3},\"name\":\"flask\",\"ports\":[{\"containerPort\":5000,\"name\":\"http\"}],\"readinessProbe\":{\"httpGet\":{\"path\":\"/health/ready\",\"port\":\"http\"},\"periodSeconds\":5,\"timeoutSeconds\":3},\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"500M\"},\"requests\":{\"cpu\":\"200m\",\"memory\":\"250M\"}},\"securityContext\":{\"allowPrivilegeEscalation\":false,\"capabilities\":{\"drop\":[\"ALL\"]},\"readOnlyRootFilesystem\":true,\"seccompProfile\":{\"type\":\"RuntimeDefault\"}},\"startupProbe\":{\"failureThreshold\":30,\"httpGet\":{\"path\":\"/health/live\",\"port\":\"http\"},\"periodSeconds\":2},\"volumeMounts\":[{\"mountPath\":\"/tmp\",\"name\":\"tmp\"}]}],\"securityContext\":{\"fsGroup\":10001,\"runAsGroup\":10001,\"runAsNonRoot\":true,\"runAsUser\":10001},\"volumes\":[{\"emptyDir\":{\"sizeLimit\":\"64Mi\"},\"name\":\"tmp\"}]}}}}\n"
+                },
+                "creationTimestamp": "2026-11-18T19:57:19Z",
+                "generation": 6,
+                "name": "flask",
+                "namespace": "sde-assignment",
+                "resourceVersion": "3222",
+                "uid": "7e4dfa2b-96f9-4e59-a408-1ed20cc8d7d8"
+            },
+            "spec": {
+                "progressDeadlineSeconds": 600,
+                "replicas": 2,
+                "revisionHistoryLimit": 3,
+                "selector": {
+                    "matchLabels": {
+                        "app": "flask"
+                    }
+                },
+                "strategy": {
+                    "rollingUpdate": {
+                        "maxSurge": 1,
+                        "maxUnavailable": 0
+                    },
+                    "type": "RollingUpdate"
+                },
+                "template": {
+                    "metadata": {
+                        "labels": {
+                            "app": "flask"
+                        }
+                    },
+                    "spec": {
+                        "automountServiceAccountToken": false,
+                        "containers": [
+                            {
+                                "env": [
+                                    {
+                                        "name": "MONGODB_USERNAME",
+                                        "valueFrom": {
+                                            "secretKeyRef": {
+                                                "key": "app-username",
+                                                "name": "mongo-credentials"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "MONGODB_PASSWORD",
+                                        "valueFrom": {
+                                            "secretKeyRef": {
+                                                "key": "app-password",
+                                                "name": "mongo-credentials"
+                                            }
+                                        }
+                                    }
+                                ],
+                                "envFrom": [
+                                    {
+                                        "configMapRef": {
+                                            "name": "app-config"
+                                        }
+                                    }
+                                ],
+                                "image": "flask-mongodb-app:1.0.0",
+                                "imagePullPolicy": "IfNotPresent",
+                                "livenessProbe": {
+                                    "failureThreshold": 3,
+                                    "httpGet": {
+                                        "path": "/health/live",
+                                        "port": "http",
+                                        "scheme": "HTTP"
+                                    },
+                                    "periodSeconds": 10,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 3
+                                },
+                                "name": "flask",
+                                "ports": [
+                                    {
+                                        "containerPort": 5000,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "failureThreshold": 3,
+                                    "httpGet": {
+                                        "path": "/health/ready",
+                                        "port": "http",
+                                        "scheme": "HTTP"
+                                    },
+                                    "periodSeconds": 5,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 3
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "cpu": "500m",
+                                        "memory": "500M"
+                                    },
+                                    "requests": {
+                                        "cpu": "200m",
+                                        "memory": "250M"
+                                    }
+                                },
+                                "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "capabilities": {
+                                        "drop": [
+                                            "ALL"
+                                        ]
+                                    },
+                                    "readOnlyRootFilesystem": true,
+                                    "seccompProfile": {
+                                        "type": "RuntimeDefault"
+                                    }
+                                },
+                                "startupProbe": {
+                                    "failureThreshold": 30,
+                                    "httpGet": {
+                                        "path": "/health/live",
+                                        "port": "http",
+                                        "scheme": "HTTP"
+                                    },
+                                    "periodSeconds": 2,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/tmp",
+                                        "name": "tmp"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {
+                            "fsGroup": 10001,
+                            "runAsGroup": 10001,
+                            "runAsNonRoot": true,
+                            "runAsUser": 10001
+                        },
+                        "terminationGracePeriodSeconds": 30,
+                        "volumes": [
+                            {
+                                "emptyDir": {
+                                    "sizeLimit": "64Mi"
+                                },
+                                "name": "tmp"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "availableReplicas": 2,
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-11-18T19:57:19Z",
+                        "lastUpdateTime": "2026-11-19T00:02:58Z",
+                        "message": "ReplicaSet \"flask-54bb67c597\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    },
+                    {
+                        "lastTransitionTime": "2026-11-19T15:28:52Z",
+                        "lastUpdateTime": "2026-11-19T15:28:52Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    }
+                ],
+                "observedGeneration": 6,
+                "readyReplicas": 2,
+                "replicas": 2,
+                "terminatingReplicas": 0,
+                "updatedReplicas": 2
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "StatefulSet",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"StatefulSet\",\"metadata\":{\"annotations\":{},\"name\":\"mongodb\",\"namespace\":\"sde-assignment\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app\":\"mongodb\"}},\"serviceName\":\"mongodb-headless\",\"template\":{\"metadata\":{\"labels\":{\"app\":\"mongodb\"}},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"args\":[\"--auth\",\"--bind_ip_all\",\"--wiredTigerCacheSizeGB\",\"0.25\"],\"env\":[{\"name\":\"MONGO_INITDB_ROOT_USERNAME\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"root-username\",\"name\":\"mongo-credentials\"}}},{\"name\":\"MONGO_INITDB_ROOT_PASSWORD\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"root-password\",\"name\":\"mongo-credentials\"}}},{\"name\":\"MONGO_INITDB_DATABASE\",\"value\":\"flask_db\"},{\"name\":\"MONGODB_USERNAME\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"app-username\",\"name\":\"mongo-credentials\"}}},{\"name\":\"MONGODB_PASSWORD\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"app-password\",\"name\":\"mongo-credentials\"}}}],\"image\":\"mongo:8.0.17\",\"livenessProbe\":{\"failureThreshold\":6,\"periodSeconds\":15,\"tcpSocket\":{\"port\":\"mongodb\"}},\"name\":\"mongodb\",\"ports\":[{\"containerPort\":27017,\"name\":\"mongodb\"}],\"readinessProbe\":{\"exec\":{\"command\":[\"mongosh\",\"--quiet\",\"--eval\",\"const c = new Mongo('mongodb://127.0.0.1:27017'); const d = c.getDB('flask_db'); d.auth(process.env.MONGODB_USERNAME, process.env.MONGODB_PASSWORD); if (d.runCommand({connectionStatus: 1}).authInfo.authenticatedUsers.length === 0) quit(1); d.data.findOne();\"]},\"periodSeconds\":15,\"timeoutSeconds\":10},\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"500M\"},\"requests\":{\"cpu\":\"200m\",\"memory\":\"250M\"}},\"startupProbe\":{\"failureThreshold\":60,\"periodSeconds\":5,\"tcpSocket\":{\"port\":\"mongodb\"}},\"volumeMounts\":[{\"mountPath\":\"/data/db\",\"name\":\"data\"},{\"mountPath\":\"/docker-entrypoint-initdb.d\",\"name\":\"init\",\"readOnly\":true}]}],\"terminationGracePeriodSeconds\":60,\"volumes\":[{\"name\":\"data\",\"persistentVolumeClaim\":{\"claimName\":\"mongo-data\"}},{\"configMap\":{\"name\":\"mongo-init\"},\"name\":\"init\"}]}}}}\n"
+                },
+                "creationTimestamp": "2026-11-18T19:57:19Z",
+                "generation": 1,
+                "name": "mongodb",
+                "namespace": "sde-assignment",
+                "resourceVersion": "2346",
+                "uid": "369795ce-690e-41a7-9cca-2e4c36aa067e"
+            },
+            "spec": {
+                "persistentVolumeClaimRetentionPolicy": {
+                    "whenDeleted": "Retain",
+                    "whenScaled": "Retain"
+                },
+                "podManagementPolicy": "OrderedReady",
+                "replicas": 1,
+                "revisionHistoryLimit": 10,
+                "selector": {
+                    "matchLabels": {
+                        "app": "mongodb"
+                    }
+                },
+                "serviceName": "mongodb-headless",
+                "template": {
+                    "metadata": {
+                        "labels": {
+                            "app": "mongodb"
+                        }
+                    },
+                    "spec": {
+                        "automountServiceAccountToken": false,
+                        "containers": [
+                            {
+                                "args": [
+                                    "--auth",
+                                    "--bind_ip_all",
+                                    "--wiredTigerCacheSizeGB",
+                                    "0.25"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "MONGO_INITDB_ROOT_USERNAME",
+                                        "valueFrom": {
+                                            "secretKeyRef": {
+                                                "key": "root-username",
+                                                "name": "mongo-credentials"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "MONGO_INITDB_ROOT_PASSWORD",
+                                        "valueFrom": {
+                                            "secretKeyRef": {
+                                                "key": "root-password",
+                                                "name": "mongo-credentials"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "MONGO_INITDB_DATABASE",
+                                        "value": "flask_db"
+                                    },
+                                    {
+                                        "name": "MONGODB_USERNAME",
+                                        "valueFrom": {
+                                            "secretKeyRef": {
+                                                "key": "app-username",
+                                                "name": "mongo-credentials"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "MONGODB_PASSWORD",
+                                        "valueFrom": {
+                                            "secretKeyRef": {
+                                                "key": "app-password",
+                                                "name": "mongo-credentials"
+                                            }
+                                        }
+                                    }
+                                ],
+                                "image": "mongo:8.0.17",
+                                "imagePullPolicy": "IfNotPresent",
+                                "livenessProbe": {
+                                    "failureThreshold": 6,
+                                    "periodSeconds": 15,
+                                    "successThreshold": 1,
+                                    "tcpSocket": {
+                                        "port": "mongodb"
+                                    },
+                                    "timeoutSeconds": 1
+                                },
+                                "name": "mongodb",
+                                "ports": [
+                                    {
+                                        "containerPort": 27017,
+                                        "name": "mongodb",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "mongosh",
+                                            "--quiet",
+                                            "--eval",
+                                            "const c = new Mongo('mongodb://127.0.0.1:27017'); const d = c.getDB('flask_db'); d.auth(process.env.MONGODB_USERNAME, process.env.MONGODB_PASSWORD); if (d.runCommand({connectionStatus: 1}).authInfo.authenticatedUsers.length === 0) quit(1); d.data.findOne();"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "periodSeconds": 15,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 10
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "cpu": "500m",
+                                        "memory": "500M"
+                                    },
+                                    "requests": {
+                                        "cpu": "200m",
+                                        "memory": "250M"
+                                    }
+                                },
+                                "startupProbe": {
+                                    "failureThreshold": 60,
+                                    "periodSeconds": 5,
+                                    "successThreshold": 1,
+                                    "tcpSocket": {
+                                        "port": "mongodb"
+                                    },
+                                    "timeoutSeconds": 1
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/data/db",
+                                        "name": "data"
+                                    },
+                                    {
+                                        "mountPath": "/docker-entrypoint-initdb.d",
+                                        "name": "init",
+                                        "readOnly": true
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {},
+                        "terminationGracePeriodSeconds": 60,
+                        "volumes": [
+                            {
+                                "name": "data",
+                                "persistentVolumeClaim": {
+                                    "claimName": "mongo-data"
+                                }
+                            },
+                            {
+                                "configMap": {
+                                    "defaultMode": 420,
+                                    "name": "mongo-init"
+                                },
+                                "name": "init"
+                            }
+                        ]
+                    }
+                },
+                "updateStrategy": {
+                    "rollingUpdate": {
+                        "maxUnavailable": 1,
+                        "partition": 0
+                    },
+                    "type": "RollingUpdate"
+                }
+            },
+            "status": {
+                "availableReplicas": 1,
+                "collisionCount": 0,
+                "currentReplicas": 1,
+                "currentRevision": "mongodb-b46654df6",
+                "observedGeneration": 1,
+                "readyReplicas": 1,
+                "replicas": 1,
+                "updateRevision": "mongodb-b46654df6",
+                "updatedReplicas": 1
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"annotations\":{},\"name\":\"flask\",\"namespace\":\"sde-assignment\"},\"spec\":{\"ports\":[{\"name\":\"http\",\"port\":5000,\"targetPort\":\"http\"}],\"selector\":{\"app\":\"flask\"},\"type\":\"ClusterIP\"}}\n"
+                },
+                "creationTimestamp": "2026-11-18T19:57:19Z",
+                "name": "flask",
+                "namespace": "sde-assignment",
+                "resourceVersion": "552",
+                "uid": "3351c41c-816d-4d74-bd9a-742933bb5b13"
+            },
+            "spec": {
+                "clusterIP": "10.101.170.192",
+                "clusterIPs": [
+                    "10.101.170.192"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "http",
+                        "port": 5000,
+                        "protocol": "TCP",
+                        "targetPort": "http"
+                    }
+                ],
+                "selector": {
+                    "app": "flask"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"annotations\":{},\"name\":\"mongodb\",\"namespace\":\"sde-assignment\"},\"spec\":{\"ports\":[{\"name\":\"mongodb\",\"port\":27017,\"targetPort\":\"mongodb\"}],\"selector\":{\"app\":\"mongodb\"},\"type\":\"ClusterIP\"}}\n"
+                },
+                "creationTimestamp": "2026-11-18T19:57:19Z",
+                "name": "mongodb",
+                "namespace": "sde-assignment",
+                "resourceVersion": "556",
+                "uid": "7326fb96-112a-4fcd-8582-57f3595116b4"
+            },
+            "spec": {
+                "clusterIP": "10.105.149.116",
+                "clusterIPs": [
+                    "10.105.149.116"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "mongodb",
+                        "port": 27017,
+                        "protocol": "TCP",
+                        "targetPort": "mongodb"
+                    }
+                ],
+                "selector": {
+                    "app": "mongodb"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Service",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"annotations\":{},\"name\":\"mongodb-headless\",\"namespace\":\"sde-assignment\"},\"spec\":{\"clusterIP\":\"None\",\"ports\":[{\"name\":\"mongodb\",\"port\":27017,\"targetPort\":\"mongodb\"}],\"selector\":{\"app\":\"mongodb\"}}}\n"
+                },
+                "creationTimestamp": "2026-11-18T19:57:19Z",
+                "name": "mongodb-headless",
+                "namespace": "sde-assignment",
+                "resourceVersion": "559",
+                "uid": "4bd740a4-dda1-4652-8d6b-e56a7f5325e7"
+            },
+            "spec": {
+                "clusterIP": "None",
+                "clusterIPs": [
+                    "None"
+                ],
+                "internalTrafficPolicy": "Cluster",
+                "ipFamilies": [
+                    "IPv4"
+                ],
+                "ipFamilyPolicy": "SingleStack",
+                "ports": [
+                    {
+                        "name": "mongodb",
+                        "port": 27017,
+                        "protocol": "TCP",
+                        "targetPort": "mongodb"
+                    }
+                ],
+                "selector": {
+                    "app": "mongodb"
+                },
+                "sessionAffinity": "None",
+                "type": "ClusterIP"
+            },
+            "status": {
+                "loadBalancer": {}
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "PersistentVolumeClaim",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"PersistentVolumeClaim\",\"metadata\":{\"annotations\":{},\"name\":\"mongo-data\",\"namespace\":\"sde-assignment\"},\"spec\":{\"accessModes\":[\"ReadWriteOnce\"],\"resources\":{\"requests\":{\"storage\":\"1Gi\"}},\"storageClassName\":\"\",\"volumeName\":\"flask-mongo-pv\"}}\n",
+                    "pv.kubernetes.io/bind-completed": "yes"
+                },
+                "creationTimestamp": "2026-11-18T19:57:19Z",
+                "finalizers": [
+                    "kubernetes.io/pvc-protection"
+                ],
+                "name": "mongo-data",
+                "namespace": "sde-assignment",
+                "resourceVersion": "2271",
+                "uid": "c06d74f3-b489-433b-a76d-d0fba1a6eba1"
+            },
+            "spec": {
+                "accessModes": [
+                    "ReadWriteOnce"
+                ],
+                "resources": {
+                    "requests": {
+                        "storage": "1Gi"
+                    }
+                },
+                "storageClassName": "",
+                "volumeMode": "Filesystem",
+                "volumeName": "flask-mongo-pv"
+            },
+            "status": {
+                "accessModes": [
+                    "ReadWriteOnce"
+                ],
+                "capacity": {
+                    "storage": "1Gi"
+                },
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-19T15:25:23Z",
+                        "message": "A pod is currently referencing this PVC",
+                        "reason": "PodUsingPVC",
+                        "status": "False",
+                        "type": "Unused"
+                    }
+                ],
+                "phase": "Bound"
+            }
+        },
+        {
+            "apiVersion": "autoscaling/v2",
+            "kind": "HorizontalPodAutoscaler",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"autoscaling/v2\",\"kind\":\"HorizontalPodAutoscaler\",\"metadata\":{\"annotations\":{},\"name\":\"flask\",\"namespace\":\"sde-assignment\"},\"spec\":{\"behavior\":{\"scaleDown\":{\"stabilizationWindowSeconds\":300}},\"maxReplicas\":5,\"metrics\":[{\"resource\":{\"name\":\"cpu\",\"target\":{\"averageUtilization\":70,\"type\":\"Utilization\"}},\"type\":\"Resource\"}],\"minReplicas\":2,\"scaleTargetRef\":{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"name\":\"flask\"}}}\n"
+                },
+                "creationTimestamp": "2026-11-18T19:57:19Z",
+                "generation": 1,
+                "name": "flask",
+                "namespace": "sde-assignment",
+                "resourceVersion": "3235",
+                "uid": "64077cd2-30c8-4cf5-b223-f0920bd2a6a4"
+            },
+            "spec": {
+                "behavior": {
+                    "scaleDown": {
+                        "policies": [
+                            {
+                                "periodSeconds": 15,
+                                "type": "Percent",
+                                "value": 100
+                            }
+                        ],
+                        "selectPolicy": "Max",
+                        "stabilizationWindowSeconds": 300
+                    },
+                    "scaleUp": {
+                        "policies": [
+                            {
+                                "periodSeconds": 15,
+                                "type": "Pods",
+                                "value": 4
+                            },
+                            {
+                                "periodSeconds": 15,
+                                "type": "Percent",
+                                "value": 100
+                            }
+                        ],
+                        "selectPolicy": "Max",
+                        "stabilizationWindowSeconds": 0
+                    }
+                },
+                "maxReplicas": 5,
+                "metrics": [
+                    {
+                        "resource": {
+                            "name": "cpu",
+                            "target": {
+                                "averageUtilization": 70,
+                                "type": "Utilization"
+                            }
+                        },
+                        "type": "Resource"
+                    }
+                ],
+                "minReplicas": 2,
+                "scaleTargetRef": {
+                    "apiVersion": "apps/v1",
+                    "kind": "Deployment",
+                    "name": "flask"
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-11-19T15:22:14Z",
+                        "message": "recommended size matches current size",
+                        "reason": "ReadyForNewScale",
+                        "status": "True",
+                        "type": "AbleToScale"
+                    },
+                    {
+                        "lastTransitionTime": "2026-11-19T00:03:01Z",
+                        "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+                        "reason": "ValidMetricFound",
+                        "status": "True",
+                        "type": "ScalingActive"
+                    },
+                    {
+                        "lastTransitionTime": "2026-11-19T15:37:29Z",
+                        "message": "the desired replica count is less than the minimum replica count",
+                        "reason": "TooFewReplicas",
+                        "status": "True",
+                        "type": "ScalingLimited"
+                    },
+                    {
+                        "lastTransitionTime": "2026-11-19T01:08:39Z",
+                        "message": "the HPA controller did not scale the workload to zero",
+                        "reason": "NotScaledToZero",
+                        "status": "False",
+                        "type": "ScaledToZero"
+                    }
+                ],
+                "currentMetrics": [
+                    {
+                        "resource": {
+                            "current": {
+                                "averageUtilization": 2,
+                                "averageValue": "4m"
+                            },
+                            "name": "cpu"
+                        },
+                        "type": "Resource"
+                    }
+                ],
+                "currentReplicas": 2,
+                "desiredReplicas": 2,
+                "lastScaleTime": "2026-11-19T15:37:29Z",
+                "observedGeneration": 1
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "creationTimestamp": "2026-11-18T19:57:19Z",
+                "generateName": "flask-54bb67c597-",
+                "generation": 1,
+                "labels": {
+                    "app": "flask",
+                    "pod-template-hash": "54bb67c597"
+                },
+                "name": "flask-54bb67c597-9js5m",
+                "namespace": "sde-assignment",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "flask-54bb67c597",
+                        "uid": "2378536f-0ed4-466f-9fb8-4b5b169da6ec"
+                    }
+                ],
+                "resourceVersion": "2347",
+                "uid": "dc8e4d9c-d50f-4c5f-af06-291cc5d7968a"
+            },
+            "spec": {
+                "automountServiceAccountToken": false,
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "MONGODB_USERNAME",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "app-username",
+                                        "name": "mongo-credentials"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "MONGODB_PASSWORD",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "app-password",
+                                        "name": "mongo-credentials"
+                                    }
+                                }
+                            }
+                        ],
+                        "envFrom": [
+                            {
+                                "configMapRef": {
+                                    "name": "app-config"
+                                }
+                            }
+                        ],
+                        "image": "flask-mongodb-app:1.0.0",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/health/live",
+                                "port": "http",
+                                "scheme": "HTTP"
+                            },
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 3
+                        },
+                        "name": "flask",
+                        "ports": [
+                            {
+                                "containerPort": 5000,
+                                "name": "http",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/health/ready",
+                                "port": "http",
+                                "scheme": "HTTP"
+                            },
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 3
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "500m",
+                                "memory": "500M"
+                            },
+                            "requests": {
+                                "cpu": "200m",
+                                "memory": "250M"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true,
+                            "seccompProfile": {
+                                "type": "RuntimeDefault"
+                            }
+                        },
+                        "startupProbe": {
+                            "failureThreshold": 30,
+                            "httpGet": {
+                                "path": "/health/live",
+                                "port": "http",
+                                "scheme": "HTTP"
+                            },
+                            "periodSeconds": 2,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 1
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/tmp",
+                                "name": "tmp"
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "nodeName": "sde-assignment",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 10001,
+                    "runAsGroup": 10001,
+                    "runAsNonRoot": true,
+                    "runAsUser": 10001
+                },
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "emptyDir": {
+                            "sizeLimit": "64Mi"
+                        },
+                        "name": "tmp"
+                    }
+                ]
+            },
+            "status": {
+                "allocatedResources": {
+                    "cpu": "200m",
+                    "memory": "250M"
+                },
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-18T19:57:19Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-18T19:57:19Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-19T15:25:38Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-19T15:25:38Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-18T19:57:19Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "allocatedResources": {
+                            "cpu": "200m",
+                            "memory": "250M"
+                        },
+                        "containerID": "containerd://cb54149a8a395962b2c6f022849aa84631f3a3d0af9f6424e825029f754dccc0",
+                        "image": "docker.io/library/flask-mongodb-app:1.0.0",
+                        "imageID": "sha256:b17fdfa64c7c054c82755f0e15f2591c7e8b923c6b89a9695c93df3a61f74a71",
+                        "lastState": {},
+                        "name": "flask",
+                        "ready": true,
+                        "resources": {
+                            "limits": {
+                                "cpu": "500m",
+                                "memory": "500M"
+                            },
+                            "requests": {
+                                "cpu": "200m",
+                                "memory": "250M"
+                            }
+                        },
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-11-18T19:57:20Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 10001,
+                                "supplementalGroups": [
+                                    10001
+                                ],
+                                "uid": 10001
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/tmp",
+                                "name": "tmp"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "192.168.49.2",
+                "hostIPs": [
+                    {
+                        "ip": "192.168.49.2"
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "10.244.0.5",
+                "podIPs": [
+                    {
+                        "ip": "10.244.0.5"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "resources": {
+                    "limits": {
+                        "cpu": "500m",
+                        "memory": "488280Ki"
+                    },
+                    "requests": {
+                        "cpu": "181m",
+                        "memory": "250M"
+                    }
+                },
+                "startTime": "2026-11-18T19:57:19Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "creationTimestamp": "2026-11-18T19:57:19Z",
+                "generateName": "flask-54bb67c597-",
+                "generation": 1,
+                "labels": {
+                    "app": "flask",
+                    "pod-template-hash": "54bb67c597"
+                },
+                "name": "flask-54bb67c597-r5fbp",
+                "namespace": "sde-assignment",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "flask-54bb67c597",
+                        "uid": "2378536f-0ed4-466f-9fb8-4b5b169da6ec"
+                    }
+                ],
+                "resourceVersion": "2372",
+                "uid": "cd9d6795-f728-475d-aab5-3c2ca61bf555"
+            },
+            "spec": {
+                "automountServiceAccountToken": false,
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "MONGODB_USERNAME",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "app-username",
+                                        "name": "mongo-credentials"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "MONGODB_PASSWORD",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "app-password",
+                                        "name": "mongo-credentials"
+                                    }
+                                }
+                            }
+                        ],
+                        "envFrom": [
+                            {
+                                "configMapRef": {
+                                    "name": "app-config"
+                                }
+                            }
+                        ],
+                        "image": "flask-mongodb-app:1.0.0",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/health/live",
+                                "port": "http",
+                                "scheme": "HTTP"
+                            },
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 3
+                        },
+                        "name": "flask",
+                        "ports": [
+                            {
+                                "containerPort": 5000,
+                                "name": "http",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/health/ready",
+                                "port": "http",
+                                "scheme": "HTTP"
+                            },
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 3
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "500m",
+                                "memory": "500M"
+                            },
+                            "requests": {
+                                "cpu": "200m",
+                                "memory": "250M"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true,
+                            "seccompProfile": {
+                                "type": "RuntimeDefault"
+                            }
+                        },
+                        "startupProbe": {
+                            "failureThreshold": 30,
+                            "httpGet": {
+                                "path": "/health/live",
+                                "port": "http",
+                                "scheme": "HTTP"
+                            },
+                            "periodSeconds": 2,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 1
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/tmp",
+                                "name": "tmp"
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "nodeName": "sde-assignment",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 10001,
+                    "runAsGroup": 10001,
+                    "runAsNonRoot": true,
+                    "runAsUser": 10001
+                },
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "emptyDir": {
+                            "sizeLimit": "64Mi"
+                        },
+                        "name": "tmp"
+                    }
+                ]
+            },
+            "status": {
+                "allocatedResources": {
+                    "cpu": "200m",
+                    "memory": "250M"
+                },
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-18T19:57:19Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-18T19:57:19Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-19T15:25:41Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-19T15:25:41Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-18T19:57:19Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "allocatedResources": {
+                            "cpu": "200m",
+                            "memory": "250M"
+                        },
+                        "containerID": "containerd://dc943bcb23cac671ce61996bbe0c43994940cd407b971d6bac8d652bb9977ae1",
+                        "image": "docker.io/library/flask-mongodb-app:1.0.0",
+                        "imageID": "sha256:b17fdfa64c7c054c82755f0e15f2591c7e8b923c6b89a9695c93df3a61f74a71",
+                        "lastState": {},
+                        "name": "flask",
+                        "ready": true,
+                        "resources": {
+                            "limits": {
+                                "cpu": "500m",
+                                "memory": "500M"
+                            },
+                            "requests": {
+                                "cpu": "200m",
+                                "memory": "250M"
+                            }
+                        },
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-11-18T19:57:20Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 10001,
+                                "supplementalGroups": [
+                                    10001
+                                ],
+                                "uid": 10001
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/tmp",
+                                "name": "tmp"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "192.168.49.2",
+                "hostIPs": [
+                    {
+                        "ip": "192.168.49.2"
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "10.244.0.4",
+                "podIPs": [
+                    {
+                        "ip": "10.244.0.4"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "resources": {
+                    "limits": {
+                        "cpu": "500m",
+                        "memory": "488280Ki"
+                    },
+                    "requests": {
+                        "cpu": "181m",
+                        "memory": "250M"
+                    }
+                },
+                "startTime": "2026-11-18T19:57:19Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "creationTimestamp": "2026-11-19T15:25:23Z",
+                "generateName": "mongodb-",
+                "generation": 1,
+                "labels": {
+                    "app": "mongodb",
+                    "apps.kubernetes.io/pod-index": "0",
+                    "controller-revision-hash": "mongodb-b46654df6",
+                    "statefulset.kubernetes.io/pod-name": "mongodb-0"
+                },
+                "name": "mongodb-0",
+                "namespace": "sde-assignment",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "StatefulSet",
+                        "name": "mongodb",
+                        "uid": "369795ce-690e-41a7-9cca-2e4c36aa067e"
+                    }
+                ],
+                "resourceVersion": "2341",
+                "uid": "8a052b20-0e63-4bb4-bb95-ede9a79dbf63"
+            },
+            "spec": {
+                "automountServiceAccountToken": false,
+                "containers": [
+                    {
+                        "args": [
+                            "--auth",
+                            "--bind_ip_all",
+                            "--wiredTigerCacheSizeGB",
+                            "0.25"
+                        ],
+                        "env": [
+                            {
+                                "name": "MONGO_INITDB_ROOT_USERNAME",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "root-username",
+                                        "name": "mongo-credentials"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "MONGO_INITDB_ROOT_PASSWORD",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "root-password",
+                                        "name": "mongo-credentials"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "MONGO_INITDB_DATABASE",
+                                "value": "flask_db"
+                            },
+                            {
+                                "name": "MONGODB_USERNAME",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "app-username",
+                                        "name": "mongo-credentials"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "MONGODB_PASSWORD",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "app-password",
+                                        "name": "mongo-credentials"
+                                    }
+                                }
+                            }
+                        ],
+                        "image": "mongo:8.0.17",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 6,
+                            "periodSeconds": 15,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "mongodb"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "name": "mongodb",
+                        "ports": [
+                            {
+                                "containerPort": 27017,
+                                "name": "mongodb",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "exec": {
+                                "command": [
+                                    "mongosh",
+                                    "--quiet",
+                                    "--eval",
+                                    "const c = new Mongo('mongodb://127.0.0.1:27017'); const d = c.getDB('flask_db'); d.auth(process.env.MONGODB_USERNAME, process.env.MONGODB_PASSWORD); if (d.runCommand({connectionStatus: 1}).authInfo.authenticatedUsers.length === 0) quit(1); d.data.findOne();"
+                                ]
+                            },
+                            "failureThreshold": 3,
+                            "periodSeconds": 15,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 10
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "500m",
+                                "memory": "500M"
+                            },
+                            "requests": {
+                                "cpu": "200m",
+                                "memory": "250M"
+                            }
+                        },
+                        "startupProbe": {
+                            "failureThreshold": 60,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "mongodb"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/data/db",
+                                "name": "data"
+                            },
+                            {
+                                "mountPath": "/docker-entrypoint-initdb.d",
+                                "name": "init",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "hostname": "mongodb-0",
+                "nodeName": "sde-assignment",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "subdomain": "mongodb-headless",
+                "terminationGracePeriodSeconds": 60,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "name": "data",
+                        "persistentVolumeClaim": {
+                            "claimName": "mongo-data"
+                        }
+                    },
+                    {
+                        "configMap": {
+                            "defaultMode": 420,
+                            "name": "mongo-init"
+                        },
+                        "name": "init"
+                    }
+                ]
+            },
+            "status": {
+                "allocatedResources": {
+                    "cpu": "200m",
+                    "memory": "250M"
+                },
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-19T15:25:24Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-19T15:25:23Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-19T15:25:37Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-19T15:25:37Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-19T15:25:23Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "allocatedResources": {
+                            "cpu": "200m",
+                            "memory": "250M"
+                        },
+                        "containerID": "containerd://65e91e9c14bb46896d9ac12c0e26e234b5a1ece709e28d7fbbf1ababfe9b730e",
+                        "image": "docker.io/library/mongo:8.0.17",
+                        "imageID": "docker.io/library/mongo@sha256:9814652e33f0cf8b9fddea8b46dfc9d8e19b130dcfdd7b510ca58bb0d40c8b71",
+                        "lastState": {},
+                        "name": "mongodb",
+                        "ready": true,
+                        "resources": {
+                            "limits": {
+                                "cpu": "500m",
+                                "memory": "500M"
+                            },
+                            "requests": {
+                                "cpu": "200m",
+                                "memory": "250M"
+                            }
+                        },
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-11-19T15:25:24Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 0,
+                                "supplementalGroups": [
+                                    0
+                                ],
+                                "uid": 0
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/data/db",
+                                "name": "data"
+                            },
+                            {
+                                "mountPath": "/docker-entrypoint-initdb.d",
+                                "name": "init",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "192.168.49.2",
+                "hostIPs": [
+                    {
+                        "ip": "192.168.49.2"
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "10.244.0.13",
+                "podIPs": [
+                    {
+                        "ip": "10.244.0.13"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "resources": {
+                    "limits": {
+                        "cpu": "500m",
+                        "memory": "488280Ki"
+                    },
+                    "requests": {
+                        "cpu": "181m",
+                        "memory": "250M"
+                    }
+                },
+                "startTime": "2026-11-19T15:25:23Z"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
